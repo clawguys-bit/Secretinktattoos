@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secret Ink Tattoo Studio | Naples, FL</title>
+  <meta name="description" content="Secret Ink Tattoo Studio in Naples, FL. Premium artists, modern tattoo styles, and an elevated booking experience." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@1,900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <nav class="site-nav" id="siteNav">
+    <div class="container nav-inner">
+      <a class="logo" href="./index.html"><img src="./assets/logo.png" alt="Secret Ink Tattoo Studio" class="nav-logo-img" /></a>
+      <div class="desktop-links">
+        <a href="./artists.html">Artists</a>
+        <a href="./gallery.html">Gallery</a>
+        <a href="./contact.html">Contact</a>
+        <a class="btn" data-book-link href="#">Book now</a>
+      </div>
+      <a class="btn mobile-book" data-book-link href="#">Book now</a>
+      <button class="hamburger" id="menuToggle" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="./artists.html">Artists</a>
+    <a href="./gallery.html">Gallery</a>
+    <a href="./contact.html">Contact</a>
+    <a class="btn" data-book-link href="#">Book now</a>
+  </div>
+
+  <header class="hero">
+    <div class="hero-slide active" data-hero-slide style="background-image: url('./assets/hero-1.png');"></div>
+    <div class="hero-slide" data-hero-slide style="background-image: url('./assets/hero-2.png');"></div>
+    <div class="hero-slide" data-hero-slide style="background-image: url('./assets/hero-3.png');"></div>
+    <div class="hero-content container">
+      <h1 class="hero-title-main">Secret Ink<br>Tattoo Studio</h1>
+      <p class="hero-title-sub">Naples, FL</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title reveal">Meet our artists</h2>
+      <p class="section-copy reveal">World-class talent and elite artists reunite at Secret Ink. A LUXURY TATTOO AND PIERCING STUDIO, widely recognized as the best tattoo shop in Naples.</p>
+
+      <div class="grid-artists" id="artistsGrid"></div>
+      <p class="section-copy reveal" style="margin-top:2rem;"><strong style="color:#fff;">Want to see yourself here? Apply to join Secret Ink Tattoo Studio.</strong></p>
+      <p class="section-copy reveal" style="margin-top:0.75rem;">DM or Call <a href="tel:+12392852543">(239) 285-2543</a></p>
+    </div>
+  </section>
+
+  <section class="section cta-contour-section">
+    <div class="cta-contour-frame">
+      <div class="cta-contour-bg" aria-hidden="true">
+        <img src="./assets/cta-gold-splash.png" alt="" />
+      </div>
+      <div class="cta-contour-stack">
+        <h2 class="cta-hero-title reveal">Thinking about your next tattoo?</h2>
+        <p class="cta-hero-sub reveal">Get it done with us</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section book-now-section">
+    <div class="container book-now-wrap">
+      <h2 class="book-now-heading reveal">Book now</h2>
+      <p class="book-now-sub reveal">Thank us later</p>
+      <div class="book-now-card reveal">
+        <p class="book-now-card-label">Booking</p>
+        <ul class="book-now-links">
+          <li>
+            <a data-book-link href="#">Book Now on Square Up</a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/secretinktattoos/" target="_blank" rel="noopener noreferrer">DM on Instagram</a>
+          </li>
+          <li>
+            <a href="tel:+12392852543">Call for Booking</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="logo" style="margin:0;">Secret Ink</p>
+        <small>5555 Golden Gate Parkway, Unit 117, Naples, FL, United States, Florida</small>
+      </div>
+      <div>
+        <p style="margin-top:0;">Navigation</p>
+        <small><a href="./artists.html">Artists</a></small><br />
+        <small><a href="./gallery.html">Gallery</a></small>
+      </div>
+      <div>
+        <p style="margin-top:0;">Contact</p>
+        <small><a href="tel:+12392852543">(239) 285-2543</a></small><br />
+        <small><a href="https://www.instagram.com/secretinktattoos/" target="_blank">@secretinktattoos</a></small><br />
+        <small><a href="https://maps.app.goo.gl/WDFHozvo2VPMYPpv5" target="_blank">Google Maps</a></small>
+      </div>
+      <div>
+        <p style="margin-top:0;">Booking</p>
+        <small><a data-book-link href="#">Book Now on Square Up</a></small><br />
+        <small><a href="https://www.instagram.com/secretinktattoos/" target="_blank" rel="noopener noreferrer">DM on Instagram</a></small><br />
+        <small><a href="tel:+12392852543">Call for Booking</a></small>
+      </div>
+    </div>
+    <div class="container" style="padding-top:1rem;">
+      <small>Secret Ink Tattoo Studio © 2026</small>
+    </div>
+  </footer>
+
+  <script src="./assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artists | Secret Ink Tattoo Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@1,900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <nav class="site-nav" id="siteNav">
+    <div class="container nav-inner">
+      <a class="logo" href="./index.html"><img src="./assets/logo.png" alt="Secret Ink Tattoo Studio" class="nav-logo-img" /></a>
+      <div class="desktop-links">
+        <a href="./artists.html">Artists</a>
+        <a href="./gallery.html">Gallery</a>
+        <a href="./contact.html">Contact</a>
+        <a class="btn" data-book-link href="#">Book now</a>
+      </div>
+      <a class="btn mobile-book" data-book-link href="#">Book now</a>
+      <button class="hamburger" id="menuToggle" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="./artists.html">Artists</a>
+    <a href="./gallery.html">Gallery</a>
+    <a href="./contact.html">Contact</a>
+    <a class="btn" data-book-link href="#">Book now</a>
+  </div>
+
+  <section class="page-hero container">
+    <h1>Meet our artists</h1>
+    <p>Explore the Secret Ink artist lineup. Filter by style and find the right match for your next piece.</p>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+
+      <div class="grid-artists" id="artistsGrid"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="logo" style="margin:0;">Secret Ink</p>
+        <small>5555 Golden Gate Parkway, Unit 117, Naples, FL, United States, Florida</small>
+      </div>
+      <div>
+        <p style="margin-top:0;">Navigation</p>
+        <small><a href="./index.html">Home</a></small><br />
+        <small><a href="./contact.html">Contact</a></small>
+      </div>
+      <div>
+        <p style="margin-top:0;">Contact</p>
+        <small><a href="tel:+12392852543">(239) 285-2543</a></small><br />
+        <small><a href="https://www.instagram.com/secretinktattoos/" target="_blank">@secretinktattoos</a></small>
+      </div>
+      <div>
+        <p style="margin-top:0;">Visit</p>
+        <small><a href="https://maps.app.goo.gl/WDFHozvo2VPMYPpv5" target="_blank">Google Maps</a></small><br />
+        <small><a data-book-link href="#">Book Now on Square Up</a></small><br />
+        <small><a href="https://www.instagram.com/secretinktattoos/" target="_blank" rel="noopener noreferrer">DM on Instagram</a></small><br />
+        <small><a href="tel:+12392852543">Call for Booking</a></small>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/app.js"></script>
+</body>
+</html>
