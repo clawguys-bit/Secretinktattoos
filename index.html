@@ -67,23 +67,29 @@
     </div>
   </section>
 
-  <section class="section book-now-section">
+  <section class="section book-now-section" id="book-now">
     <div class="container book-now-wrap">
       <h2 class="book-now-heading reveal">Book now</h2>
       <p class="book-now-sub reveal">Thank us later</p>
-      <div class="book-now-card reveal">
-        <p class="book-now-card-label">Booking</p>
-        <ul class="book-now-links">
-          <li>
-            <a data-book-link href="#">Book Now on Square Up</a>
-          </li>
-          <li>
-            <a href="https://www.instagram.com/secretinktattoos/" target="_blank" rel="noopener noreferrer">DM on Instagram</a>
-          </li>
-          <li>
-            <a href="tel:+12392852543">Call for Booking</a>
-          </li>
-        </ul>
+      <p id="bookingFormStatus" class="form-status" hidden role="status"></p>
+      <div class="book-now-card book-now-card--form reveal">
+        <form id="bookingForm">
+          <div class="grid-2">
+            <div class="field"><label for="bf-name">Name & Surname *</label><input id="bf-name" name="name" required autocomplete="name" /></div>
+            <div class="field"><label for="bf-email">Email *</label><input id="bf-email" name="email" type="email" required autocomplete="email" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label for="bf-phone">Phone *</label><input id="bf-phone" name="phone" type="tel" required autocomplete="tel" /></div>
+            <div class="field"><label for="bf-ig">Instagram *</label><input id="bf-ig" name="instagram" required placeholder="@username" autocomplete="username" /></div>
+          </div>
+          <div class="field"><label for="bf-idea">Tattoo idea (optional)</label><textarea id="bf-idea" name="tattoo_idea" rows="4"></textarea></div>
+          <div class="grid-2">
+            <div class="field"><label for="bf-place">Placement (optional)</label><input id="bf-place" name="placement" autocomplete="off" /></div>
+            <div class="field"><label for="bf-style">Style (optional)</label><select id="bf-style" name="style"><option value="">Choose style...</option><option>Black & Gray Realism</option><option>Blackwork</option><option>Color Realism</option><option>Fineline-Conceptual</option></select></div>
+          </div>
+          <div class="field"><label for="artistSelect">Artist in mind (optional)</label><select id="artistSelect" name="artist"></select></div>
+          <button class="btn" type="submit">Book now</button>
+        </form>
       </div>
     </div>
   </section>

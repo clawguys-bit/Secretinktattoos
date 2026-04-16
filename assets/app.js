@@ -1,6 +1,9 @@
 const BOOK_URL =
   "https://book.squareup.com/appointments/qfkyqss0ffsmjr/location/LDTFECRGG58BG/services?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGngwD6sWXMZ79v4iynLIaj1I8D2xRH6jMQPSFuK0hvpPhOVkmhgfZ35Y8aocs_aem_G8npgUZCMyWrqJ4pP-IznA";
 
+/** Booking form → your inbox via https://web3forms.com (free). Create a form, paste the access key here. */
+const WEB3FORMS_ACCESS_KEY = "";
+
 const ARTISTS = [
   { name: "Guerrero", style: "Black & Gray Realism", image: "./assets/artists/guerrero.png" },
   { name: "Kelvin", style: "Blackwork", image: "./assets/artists/kelvin.png" },
@@ -205,15 +208,70 @@ function setupGalleryFilters() {
 function wireBookingForm() {
   const form = document.getElementById("bookingForm");
   const artist = document.getElementById("artistSelect");
+  const statusEl = document.getElementById("bookingFormStatus");
   if (artist) {
     artist.innerHTML =
       '<option value="">Choose an artist...</option>' +
       ARTISTS.map((a) => `<option value="${a.name}">${a.name}</option>`).join("");
   }
   if (!form) return;
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    window.open(BOOK_URL, "_blank");
+    if (!WEB3FORMS_ACCESS_KEY) {
+      if (statusEl) {
+        statusEl.textContent =
+          "Form email is not configured yet. Add your Web3Forms access key in assets/app.js (see WEB3FORMS_ACCESS_KEY).";
+        statusEl.hidden = false;
+        statusEl.classList.add("form-status--error");
+      } else {
+        window.alert(
+          "Booking form email is not set up yet. Open assets/app.js and paste your Web3Forms access key into WEB3FORMS_ACCESS_KEY (get a free key at web3forms.com)."
+        );
+      }
+      return;
+    }
+
+    const submitBtn = form.querySelector('[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    if (statusEl) {
+      statusEl.hidden = false;
+      statusEl.classList.remove("form-status--error", "form-status--ok");
+      statusEl.textContent = "Sending…";
+    }
+
+    const fd = new FormData(form);
+    const payload = Object.fromEntries(fd.entries());
+    payload.access_key = WEB3FORMS_ACCESS_KEY;
+    payload.subject = "New booking request — Secret Ink Tattoo Studio";
+    payload.from_name = "Secret Ink website";
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (data.success) {
+        form.reset();
+        if (statusEl) {
+          statusEl.textContent = "Thanks — we received your message and will get back to you soon.";
+          statusEl.classList.add("form-status--ok");
+        }
+      } else {
+        throw new Error(data.message || "Send failed");
+      }
+    } catch (err) {
+      if (statusEl) {
+        statusEl.textContent =
+          "Something went wrong sending your message. Please call or DM us instead.";
+        statusEl.classList.add("form-status--error");
+      } else {
+        window.alert("Could not send the form. Please try again or contact us by phone.");
+      }
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
   });
 }
 
